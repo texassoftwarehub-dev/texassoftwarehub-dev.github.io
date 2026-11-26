@@ -15,3 +15,11 @@ Pages on a free plan). The source lives here, in IPTVMaxNative's `LinkSite/`; se
   (https://texassoftwarehub-dev.github.io/iptvmax/support/). Uses `/link.css` plus its own styles.
   The site is shared with other projects, so each keeps its pages under its own folder.
 - `support/` — a redirect to `iptvmax/support/`, for the address used before 2026-10-17.
+- `iptvmax/p/` — a shared playlist (the Android TV app's Library → Share). The playlist is in the
+  `#fragment`, never the query, so the server never receives it; `playlist.js` reads it in the
+  browser and offers WhatsApp, the share sheet and copy buttons. Nothing on the page sends it.
+- `iptvmax/tv/` — a TV's Add Playlist QR (`TvSetupLink.kt` in IPTVMaxAndroid), opened on a phone
+  without IPTV Max (with it, the App Link opens the app). `tv.js` reads the TV's address and code
+  from the `#fragment` and forwards to the TV's own page on the home network. **Publish this
+  before a TV build whose QR points here.** Add `/iptvmax/tv/*` to `apple-app-site-association`
+  only once an iPhone build that handles the link is on the App Store.
